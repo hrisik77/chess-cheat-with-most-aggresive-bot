@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patricia Offline Analysis</title>
+<link rel="stylesheet" href="css/analysis.css">
+</head>
+<body>
+<header>
+  <h1>Patricia offline analysis</h1>
+  <div id="status" class="status" role="status" aria-live="polite"><span class="dot idle" id="dot"></span><span id="statusText">Engine not loaded</span></div>
+</header>
+
+<main>
+  <section class="left">
+    <div class="board-wrap">
+      <div id="evalbar" title="Evaluation (White's perspective)"><div id="evalfill"></div></div>
+      <div id="board" aria-label="Chess board"></div>
+    </div>
+    <div class="nav">
+      <button id="btnStart" title="First position">⏮</button>
+      <button id="btnPrev" title="Previous (←)">◀</button>
+      <button id="btnNext" title="Next (→)">▶</button>
+      <button id="btnEnd" title="Last position">⏭</button>
+      <button id="btnFlip" title="Flip board">⇅ Flip</button>
+    </div>
+    <div id="fenNow" class="mono small"></div>
+    <div id="moves" class="moves" aria-label="Moves"></div>
+  </section>
+
+  <section class="right">
+    <div class="card">
+      <h2>Position</h2>
+      <label for="fenInput">FEN</label>
+      <div class="row">
+        <input id="fenInput" class="mono" spellcheck="false" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1">
+        <button id="btnSetFen">Set</button>
+        <button id="btnReset" title="Standard starting position">Start</button>
+      </div>
+      <label for="pgnInput">PGN</label>
+      <textarea id="pgnInput" rows="4" spellcheck="false" placeholder="Paste a PGN game here, or load a .pgn file"></textarea>
+      <div class="row">
+        <button id="btnImport">Import PGN</button>
+        <input id="pgnFile" type="file" accept=".pgn,.txt,text/plain">
+        <select id="gameSelect" hidden aria-label="Game in PGN"></select>
+      </div>
+      <div id="msg" class="msg" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>Analysis</h2>
+      <div class="row wrap">
+        <label>Mode
+          <select id="mode"><option value="depth">Depth</option><option value="time">Move time</option><option value="infinite">Infinite</option></select>
+        </label>
+        <label id="depthLbl">Depth <input id="depth" type="number" min="1" max="40" value="16"></label>
+        <label id="timeLbl" hidden>Seconds <input id="seconds" type="number" min="1" max="600" value="5"></label>
+        <label class="inline"><input id="follow" type="checkbox" checked> Re-analyse when position changes</label>
+      </div>
+      <div class="row">
+        <button id="btnStartA" class="primary">Start analysis</button>
+        <button id="btnStopA" disabled>Stop</button>
+        <button id="btnGame" title="Analyse every position of the imported game, one after another">Analyse whole game</button>
+        <button id="btnUnload" title="Quit the engine and free its memory">Unload engine</button>
+      </div>
+      <div class="result">
+        <div><span class="k">Best move</span> <span id="best" class="big mono">–</span></div>
+        <div><span class="k">Evaluation</span> <span id="evalTxt" class="big mono">–</span></div>
+        <div class="small" id="stats"></div>
+      </div>
+      <ol id="pvs" class="pvs"></ol>
+    </div>
+
+    <details class="card" id="cfg" open>
+      <summary>Engine configuration</summary>
+      <p class="small">Only options Patricia itself advertises are offered. Applied when the engine starts and live afterwards.</p>
+      <div class="grid">
+        <label>Hash (MB) <input id="o_Hash" type="number" min="1" max="512"></label>
+        <label>Threads <input id="o_Threads" type="number" min="1" max="8"></label>
+        <label>MultiPV <input id="o_MultiPV" type="number" min="1" max="10"></label>
+        <label>Skill_Level <input id="o_Skill_Level" type="number" min="1" max="21"></label>
+        <label class="inline"><input id="o_UCI_Chess960" type="checkbox"> UCI_Chess960</label>
+      </div>
+      <p class="small" id="cfgNote"></p>
+    </details>
+  </section>
+</main>
+
+<script src="js/chess.js"></script>
+<script src="js/uci-client.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/format.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

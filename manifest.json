@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Patricia Chess Assistant",
+  "version": "2.1.0",
+  "description": "Reads the chess board on Chess.com or Lichess.org and highlights the engine's suggested destination square in red using Patricia (WebAssembly).",
+  "icons": { "16": "icon.png", "48": "icon.png", "128": "icon.png" },
+  "action": { "default_title": "Toggle Patricia move suggestion on this board" },
+  "background": { "service_worker": "js/background.js" },
+  "permissions": ["offscreen", "scripting", "activeTab", "contextMenus", "storage"],
+  "host_permissions": [
+    "https://www.chess.com/*",
+    "https://chess.com/*",
+    "https://lichess.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*",
+        "https://lichess.org/*"
+      ],
+      "js": ["js/chess.js", "js/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" }
+}
